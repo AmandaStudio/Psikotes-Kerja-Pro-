@@ -1,0 +1,1487 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Psikotes Kerja Pro - AmandaStudio</title>
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#0f766e" />
+  <style>
+    :root {
+      --primary: #0f766e;
+      --primary-light: #14b8a6;
+      --secondary: #1e3a8a;
+      --accent: #f59e0b;
+      --bg-outer: #0f172a;
+      --bg-app: #f8fafc;
+      --card-bg: #ffffff;
+      --text-main: #1e293b;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+      --success: #16a34a;
+      --danger: #dc2626;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-outer);
+      display: flex;
+      justify-content: center;
+      min-height: 100vh;
+      color: var(--text-main);
+    }
+
+    .phone-frame {
+      width: 100%;
+      max-width: 480px;
+      background-color: var(--bg-app);
+      min-height: 100vh;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 0 30px rgba(0, 0, 0, 0.5);
+    }
+    .marquee-bar {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: linear-gradient(90deg, #b45309, #d97706);
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 7px 0;
+      overflow: hidden;
+      white-space: nowrap;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+    }
+
+    .marquee-content {
+      display: inline-block;
+      padding-left: 100%;
+      animation: marquee 22s linear infinite;
+    }
+
+    @keyframes marquee {
+      0% { transform: translate(0, 0); }
+      100% { transform: translate(-100%, 0); }
+    }
+
+    header {
+      background: linear-gradient(135deg, var(--primary), var(--primary-light));
+      color: white;
+      padding: 18px 16px 22px;
+      border-bottom-left-radius: 20px;
+      border-bottom-right-radius: 20px;
+      box-shadow: 0 4px 12px rgba(15, 118, 110, 0.25);
+    }
+
+    .header-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .header-top h1 {
+      font-size: 18px;
+      font-weight: 700;
+    }
+
+    .badge-studio {
+      background: rgba(255, 255, 255, 0.22);
+      padding: 4px 10px;
+      border-radius: 12px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .header-sub {
+      font-size: 12px;
+      opacity: 0.92;
+      margin-top: 4px;
+    }
+
+    main {
+      flex: 1;
+      padding: 16px;
+      padding-bottom: 90px;
+    }
+    .section-title {
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 12px;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 12px;
+      border: 1px solid var(--border);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+    }
+
+    .tag {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: #ccfbf1;
+      color: var(--primary);
+      display: inline-block;
+    }
+
+    .card-title {
+      font-size: 15px;
+      font-weight: 700;
+      margin: 6px 0 4px;
+    }
+
+    .card-desc {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
+
+    .btn {
+      display: inline-block;
+      width: 100%;
+      padding: 11px 14px;
+      border: none;
+      border-radius: 10px;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+      text-decoration: none;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: white;
+    }
+
+    .btn-secondary {
+      background: var(--secondary);
+      color: white;
+    }
+
+    .btn-wa {
+      background: #25d366;
+      color: white;
+      margin-top: 8px;
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 1.5px solid var(--primary);
+      color: var(--primary);
+      margin-top: 8px;
+    }
+    .quiz-timer {
+      background: #fef3c7;
+      color: #92400e;
+      padding: 8px 12px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 13px;
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+
+    .option-btn {
+      display: block;
+      width: 100%;
+      text-align: left;
+      padding: 11px 12px;
+      margin-bottom: 8px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      background: white;
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    .option-btn.correct {
+      background: #dcfce7;
+      border-color: var(--success);
+      color: #14532d;
+      font-weight: 600;
+    }
+
+    .option-btn.wrong {
+      background: #fee2e2;
+      border-color: var(--danger);
+      color: #7f1d1d;
+    }
+
+    .explanation-box {
+      background: #ecfdf5;
+      border: 1px solid #a7f3d0;
+      padding: 12px;
+      border-radius: 10px;
+      margin-top: 10px;
+      font-size: 12.5px;
+      line-height: 1.5;
+      color: #065f46;
+      display: none;
+    }
+
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      width: 100%;
+      max-width: 480px;
+      background: white;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-around;
+      padding: 8px 0;
+      z-index: 999;
+    }
+
+    .nav-item {
+      background: none;
+      border: none;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      font-size: 11px;
+      color: var(--text-muted);
+      cursor: pointer;
+      font-weight: 600;
+      gap: 3px;
+    }
+
+    .nav-item.active {
+      color: var(--primary);
+    }
+
+    .nav-icon {
+      font-size: 18px;
+    }
+
+    .progress-wrap {
+      background: #e2e8f0;
+      height: 8px;
+      border-radius: 99px;
+      overflow: hidden;
+      margin: 8px 0;
+    }
+
+    .progress-fill {
+      background: var(--success);
+      height: 100%;
+      width: 0%;
+      transition: width 0.3s ease;
+    }
+
+    .footer-credit {
+      text-align: center;
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 18px;
+      padding-top: 12px;
+      border-top: 1px dashed var(--border);
+    }
+  </style>
+</head>
+<body>
+
+<div class="phone-frame">
+  <div class="marquee-bar">
+    <div class="marquee-content">
+      Selamat Datang di Psikotes Kerja Pro (100 Soal Lengkap) • Siap Lolos Seleksi Kerja BUMN, CPNS & Swasta! • Dikembangkan oleh AmandaStudio (WA: 089602682476) • Jasa Pembuatan Aplikasi Android, Sekolah & UMKM Hubungi Kami!
+    </div>
+  </div>
+
+  <header>
+    <div class="header-top">
+      <h1>Psikotes Kerja Pro</h1>
+      <span class="badge-studio">AmandaStudio</span>
+    </div>
+    <div class="header-sub">100 Bank Soal Psikotes Awal Kerja, BUMN, CPNS & Swasta</div>
+  </header>
+
+  <main id="app-content"></main>
+
+  <nav class="bottom-nav">
+    <button class="nav-item active" onclick="switchTab('latihan', this)">
+      <span class="nav-icon">🧠</span>
+      <span>100 Soal</span>
+    </button>
+    <button class="nav-item" onclick="switchTab('panduan', this)">
+      <span class="nav-icon">📘</span>
+      <span>Panduan Tes</span>
+    </button>
+    <button class="nav-item" onclick="switchTab('progres', this)">
+      <span class="nav-icon">📊</span>
+      <span>Skor Saya</span>
+    </button>
+    <button class="nav-item" onclick="switchTab('developer', this)">
+      <span class="nav-icon">👨‍💻</span>
+      <span>Pengembang</span>
+    </button>
+  </nav>
+</div>
+
+<script>
+  const panduanList = [
+    {
+      judul: "1. Tes Kemampuan Verbal (Sinonim, Antonim & Analogi)",
+      isi: "Mengukur penguasaan kosakata, pemahaman hubungan kata, serta ketepatan komunikasi. Tips: Jangan terjebak memilih kata yang bunyinya mirip dengan soal; cari makna konteks yang paling baku sesuai KBBI."
+    },
+    {
+      judul: "2. Tes Numerik (Deret Angka & Aritmetika Dasar)",
+      isi: "Menguji ketelitian berhitung cepat, pola bilangan, persentase keuntungan/diskon, dan perbandingan waktu kerja. Tips: Jika deret melompat jauh, cek pola loncat 1 atau loncat 2 angka."
+    },
+    {
+      judul: "3. Tes Logika Penalaran (Silogisme & Analitis)",
+      isi: "Mengukur kemampuan menarik kesimpulan dari dua premis atau mengatur jadwal/posisi duduk. Tips: Gunakan diagram atau coretan singkat, dan jangan memakai asumsi di luar kalimat soal."
+    },
+    {
+      judul: "4. Tes Kraepelin / Pauli (Tes Koran)",
+      isi: "Menjumlahkan deret angka vertikal dari bawah ke atas secara cepat dan konsisten. Tips: Jaga ritme kecepatan tetap stabil dari awal hingga akhir; grafik yang stabil lebih dinilai baik daripada grafik yang naik-turun drastis."
+    },
+    {
+      judul: "5. Tes Wartegg & Menggambar (DAP / Baum Tree)",
+      isi: "Mengukur stabilitas emosi, kreativitas, dan kepercayaan diri. Tips: Untuk garis lengkung/titik (kotak 1, 2, 7, 8) gambarlah makhluk hidup atau benda bergerak; untuk garis kaku/sudut (kotak 3, 4, 5, 6) gambarlah benda mati/bangunan. Gambar pohon lengkap dengan akar, batang, dahan, dan daun."
+    },
+    {
+      judul: "6. Tes Ketelitian & Klerikal (Administrasi)",
+      isi: "Membandingkan dua kode, nomor rekening, atau nama perusahaan yang hampir identik dalam waktu singkat. Tips: Fokus periksa dari karakter belakang ke depan agar mata lebih teliti menangkap perbedaan huruf."
+    }
+  ];
+
+  const bankSoal = [
+    {
+      kat: "verbal",
+      namaKat: "Verbal (Sinonim & Antonim)",
+      tanya: "1. SINONIM dari kata 'EVOKASI' adalah...",
+      opsi: ["Pengungsian", "Penggugah rasa", "Penilaian", "Perubahan"],
+      benar: 1,
+      bahas: "Menurut KBBI, Evokasi berarti daya penggugah rasa (sedangkan pengungsian adalah evakuasi)."
+    },
+    {
+      kat: "verbal",
+      namaKat: "Verbal (Sinonim & Antonim)",
+      tanya: "2. SINONIM dari kata 'INSINUASI' adalah...",
+      opsi: ["Sindiran", "Pujian", "Perintah", "Kejujuran"],
+      benar: 0,
+      bahas: "Insinuasi berarti tuduhan tersembunyi atau sindiran secara tidak langsung."
+    },
+    {
+      kat: "verbal",
+      namaKat: "Verbal (Sinonim & Antonim)",
+      tanya: "3. SINONIM dari kata 'BONAFIDE' adalah...",
+      opsi: ["Dapat dipercaya", "Berukuran besar", "Mewah", "Berbahaya"],
+      benar: 0,
+      bahas: "Bonafide (sering dipakai untuk perusahaan) artinya dapat dipercaya dengan baik atau jujur."
+    },
+    {
+      kat: "verbal",
+      namaKat: "Verbal (Sinonim & Antonim)",
+      tanya: "4. ANTONIM (Lawan Kata) dari 'EPILOG' adalah...",
+      opsi: ["Dialog", "Monolog", "Prolog", "Katalog"],
+      benar: 2,
+      bahas: "Epilog adalah bagian penutup karya sastra/pidato, lawan katanya adalah Prolog (pembuka)."
+    },
+    {
+      kat: "verbal",
+      namaKat: "Verbal (Sinonim & Antonim)",
+      tanya: "5. ANTONIM (Lawan Kata) dari 'PROMINEN' adalah...",
+      opsi: ["Terkemuka", "Biasa saja", "Unggul", "Cepat"],
+      benar: 1,
+      bahas: "Prominen berarti terkemuka atau menonjol, sehingga lawan katanya adalah biasa saja."
+    },
+    {
+      kat: "verbal",
+      namaKat: "Verbal (Sinonim & Antonim)",
+      tanya: "6. SINONIM dari kata 'AKSELERASI' adalah...",
+      opsi: ["Perlambatan", "Percepatan", "Perubahan", "Perputaran"],
+      benar: 1,
+      bahas: "Akselerasi berarti proses mempercepat atau peningkatan kecepatan."
+    },
+    {
+      kat: "verbal",
+      namaKat: "Verbal (Sinonim & Antonim)",
+      tanya: "7. SINONIM dari kata 'KREDIBILITAS' adalah...",
+      opsi: ["Keuangan", "Dapat dipercaya", "Pinjaman", "Kekuasaan"],
+      benar: 1,
+      bahas: "Kredibilitas adalah kualitas atau kapabilitas untuk dipercaya."
+    },
+    {
+      kat: "verbal",
+      namaKat: "Verbal (Sinonim & Antonim)",
+      tanya: "8. SINONIM dari kata 'KONTRADIKSI' adalah...",
+      opsi: ["Persetujuan", "Pertentangan", "Perjanjian", "Perbandingan"],
+      benar: 1,
+      bahas: "Kontradiksi berarti pertentangan antara dua hal yang sangat berlawanan."
+    },
+    {
+      kat: "verbal",
+      namaKat: "Verbal (Sinonim & Antonim)",
+      tanya: "9. SINONIM dari kata 'ELABORASI' adalah...",
+      opsi: ["Penjelasan terperinci", "Penghapusan data", "Penggabungan cepat", "Penolakan tegas"],
+      benar: 0,
+      bahas: "Elaborasi berarti penggarapan atau penjelasan secara tekun dan cermat."
+    },
+    {
+      kat: "verbal",
+      namaKat: "Verbal (Sinonim & Antonim)",
+      tanya: "10. SINONIM dari kata 'TANGGUH' adalah...",
+      opsi: ["Rapuh", "Sukar dikalahkan / Kuat", "Ragu-ragu", "Lambat"],
+      benar: 1,
+      bahas: "Tangguh berarti kuat, andal, dan sukar dikalahkan."
+    },
+    {
+      kat: "verbal",
+      namaKat: "Verbal (Sinonim & Antonim)",
+      tanya: "11. ANTONIM (Lawan Kata) dari 'SKEPTIS' adalah...",
+      opsi: ["Ragu-ragu", "Yakin / Percaya", "Curiga", "Takut"],
+      benar: 1,
+      bahas: "Skeptis artinya kurang percaya atau ragu-ragu; lawan katanya adalah yakin."
+    },
+    {
+      kat: "verbal",
+      namaKat: "Verbal (Sinonim & Antonim)",
+      tanya: "12. ANTONIM (Lawan Kata) dari 'NOMADEN' adalah...",
+      opsi: ["Berpindah-pindah", "Menetap", "Berkelana", "Berjalan"],
+      benar: 1,
+      bahas: "Nomaden berarti hidup berpindah-pindah; lawan katanya adalah menetap."
+    },
+    {
+      kat: "verbal",
+      namaKat: "Verbal (Sinonim & Antonim)",
+      tanya: "13. ANTONIM (Lawan Kata) dari 'SPORADIS' adalah...",
+      opsi: ["Jarang", "Sering / Teratur", "Kadang-kadang", "Terpisah"],
+      benar: 1,
+      bahas: "Sporadis berarti tidak tentu atau jarang terjadi; lawan katanya adalah sering atau teratur."
+    },
+    {
+      kat: "verbal",
+      namaKat: "Verbal (Sinonim & Antonim)",
+      tanya: "14. ANTONIM (Lawan Kata) dari 'ABOLISI' adalah...",
+      opsi: ["Penghapusan", "Pemberatan hukuman", "Pengurangan", "Pembebasan"],
+      benar: 1,
+      bahas: "Abolisi adalah penghapusan tuntutan pidana; lawan katanya adalah pemberatan."
+    },
+    {
+      kat: "verbal",
+      namaKat: "Verbal (Sinonim & Antonim)",
+      tanya: "15. ANTONIM (Lawan Kata) dari 'OTODIDAK' adalah...",
+      opsi: ["Belajar sendiri", "Belajar dengan guru", "Membaca buku", "Berlatih keras"],
+      benar: 1,
+      bahas: "Otodidak adalah belajar sendiri tanpa bantuan guru; lawannya adalah belajar dengan bimbingan guru."
+    },
+    {
+      kat: "verbal",
+      namaKat: "Verbal (Sinonim & Antonim)",
+      tanya: "16. SINONIM dari kata 'DELIK' adalah...",
+      opsi: ["Tindak pidana", "Sembunyi", "Lirik mata", "Peraturan"],
+      benar: 0,
+      bahas: "Delik adalah perbuatan yang dapat dikenakan hukuman karena pelanggaran undang-undang (tindak pidana)."
+    },
+    {
+      kat: "verbal",
+      namaKat: "Verbal (Sinonim & Antonim)",
+      tanya: "17. SINONIM dari kata 'RESIDU' adalah...",
+      opsi: ["Sisa / Endapan", "Hasil utama", "Bahan baku", "Proses ulang"],
+      benar: 0,
+      bahas: "Residu berarti ampas, endapan, atau sisa."
+    },
+    {
+      kat: "verbal",
+      namaKat: "Verbal (Sinonim & Antonim)",
+      tanya: "18. ANTONIM (Lawan Kata) dari 'APRIORI' adalah...",
+      opsi: ["Berprasangka", "Aposteriori (berdasarkan bukti)", "Menduga-duga", "Menolak"],
+      benar: 1,
+      bahas: "Apriori berarti beranggapan sebelum mengetahui keadaan sebenarnya; lawannya adalah aposteriori (setelah melihat bukti)."
+    },
+    {
+      kat: "verbal",
+      namaKat: "Verbal (Sinonim & Antonim)",
+      tanya: "19. ANTONIM (Lawan Kata) dari 'EKSPANSIF' adalah...",
+      opsi: ["Meluas", "Menyempit / Terbatas", "Terbuka", "Agresif"],
+      benar: 1,
+      bahas: "Ekspansif bersifat meluas; lawan katanya adalah menyempit atau terbatas."
+    },
+    {
+      kat: "verbal",
+      namaKat: "Verbal (Sinonim & Antonim)",
+      tanya: "20. SINONIM dari kata 'TENTATIF' adalah...",
+      opsi: ["Sudah pasti", "Belum pasti / Sementara", "Sangat cepat", "Terjadwal tetap"],
+      benar: 1,
+      bahas: "Tentatif berarti belum pasti atau masih dapat berubah."
+    },
+    {
+      kat: "analogi",
+      namaKat: "Analogi & Padanan Kata",
+      tanya: "21. KERING : LEMBAP = ... : ...",
+      opsi: ["Gelap : Remang-remang", "Panas : Dingin", "Siang : Malam", "Tinggi : Pendek"],
+      benar: 0,
+      bahas: "Kering menuju basah tingkat menengahnya adalah lembap; sama seperti gelap menuju terang tingkat menengahnya adalah remang-remang."
+    },
+    {
+      kat: "analogi",
+      namaKat: "Analogi & Padanan Kata",
+      tanya: "22. MONTIR : BENGKEL = ... : ...",
+      opsi: ["Hakim : Pengadilan", "Siswa : Buku", "Dokter : Obat", "Petani : Cangkul"],
+      benar: 0,
+      bahas: "Montir bekerja di bengkel, sebagaimana Hakim bekerja di pengadilan."
+    },
+    {
+      kat: "analogi",
+      namaKat: "Analogi & Padanan Kata",
+      tanya: "23. GEMPA : RICHTER = ... : ...",
+      opsi: ["Suhu : Fahrenheit", "Hujan : Banjir", "Angin : Badai", "Laut : Ombak"],
+      benar: 0,
+      bahas: "Gempa diukur dengan satuan Richter, sebagaimana suhu diukur dengan satuan Fahrenheit."
+    },
+    {
+      kat: "analogi",
+      namaKat: "Analogi & Padanan Kata",
+      tanya: "24. KOMPONIS : SIMFONI = ... : ...",
+      opsi: ["Sutradara : Film", "Aktor : Panggung", "Penyanyi : Mikrofon", "Pelukis : Kuas"],
+      benar: 0,
+      bahas: "Komponis menciptakan karya berupa simfoni, sebagaimana sutradara menciptakan karya berupa film."
+    },
+    {
+      kat: "analogi",
+      namaKat: "Analogi & Padanan Kata",
+      tanya: "25. INSOMNIA : TIDUR = ... : ...",
+      opsi: ["Anoreksia : Makan", "Amnesia : Ingatan", "Disleksia : Membaca", "Fobia : Takut"],
+      benar: 0,
+      bahas: "Insomnia adalah gangguan sulit tidur; Anoreksia adalah gangguan sulit/kehilangan nafsu makan."
+    },
+    {
+      kat: "analogi",
+      namaKat: "Analogi & Padanan Kata",
+      tanya: "26. KOKI : RESTORAN = ... : ...",
+      opsi: ["Apoteker : Apotek", "Pasien : Rumah Sakit", "Penumpang : Stasiun", "Pembeli : Pasar"],
+      benar: 0,
+      bahas: "Koki adalah profesi yang bertugas di restoran; Apoteker adalah profesi yang bertugas di apotek."
+    },
+    {
+      kat: "analogi",
+      namaKat: "Analogi & Padanan Kata",
+      tanya: "27. KAYU : POHON = ... : ...",
+      opsi: ["Emas : Tambang", "Air : Hujan", "Kertas : Buku", "Besi : Palu"],
+      benar: 0,
+      bahas: "Kayu diperoleh dari menebang pohon; Emas diperoleh dari menggali tambang."
+    },
+    {
+      kat: "analogi",
+      namaKat: "Analogi & Padanan Kata",
+      tanya: "28. TELINGA : TULI = ... : ...",
+      opsi: ["Mata : Buta", "Hidung : Pilek", "Kaki : Lari", "Tangan : Jari"],
+      benar: 0,
+      bahas: "Gangguan fungsi total pada telinga adalah tuli; gangguan fungsi total pada mata adalah buta."
+    },
+    {
+      kat: "analogi",
+      namaKat: "Analogi & Padanan Kata",
+      tanya: "29. DESIBEL : SUARA = ... : ...",
+      opsi: ["Volt : Listrik", "Meter : Berat", "Liter : Panjang", "Kilogram : Waktu"],
+      benar: 0,
+      bahas: "Desibel adalah satuan ukur suara; Volt adalah satuan ukur tegangan listrik."
+    },
+    {
+      kat: "analogi",
+      namaKat: "Analogi & Padanan Kata",
+      tanya: "30. GURU : SEKOLAH = ... : ...",
+      opsi: ["Dosen : Universitas", "Murid : Kelas", "Buku : Perpustakaan", "Papan : Kapur"],
+      benar: 0,
+      bahas: "Guru mengajar di sekolah; Dosen mengajar di universitas."
+    },
+
+    {
+      kat: "analogi",
+      namaKat: "Analogi & Padanan Kata",
+      tanya: "31. LAPAR : MAKAN = ... : ...",
+      opsi: ["Kantuk : Tidur", "Sakit : Sehat", "Lari : Lelah", "Marah : Diam"],
+      benar: 0,
+      bahas: "Rasa lapar diatasi dengan makan; rasa kantuk diatasi dengan tidur."
+    },
+    {
+      kat: "analogi",
+      namaKat: "Analogi & Padanan Kata",
+      tanya: "32. PENA : TINTA = ... : ...",
+      opsi: ["Mobil : Bensin", "Kertas : Buku", "Meja : Kursi", "Lampu : Gelap"],
+      benar: 0,
+      bahas: "Pena membutuhkan tinta agar berfungsi; mobil membutuhkan bensin agar berjalan."
+    },
+    {
+      kat: "analogi",
+      namaKat: "Analogi & Padanan Kata",
+      tanya: "33. ULAT : KEPOMPONG : KUPU-KUPU = ... : ... : ...",
+      opsi: ["Bayi : Anak-anak : Dewasa", "Biji : Tanah : Air", "Pagi : Siang : Malam", "Kecil : Sedang : Besar"],
+      benar: 0,
+      bahas: "Urutan metamorfosis makhluk hidup: ulat → kepompong → kupu-kupu; fase manusia: bayi → anak-anak → dewasa."
+    },
+    {
+      kat: "analogi",
+      namaKat: "Analogi & Padanan Kata",
+      tanya: "34. BAWANG : SIUNG = ... : ...",
+      opsi: ["Telur : Butir", "Beras : Karung", "Kain : Baju", "Air : Gelas"],
+      benar: 0,
+      bahas: "Satuan hitung bawang adalah siung; satuan hitung telur adalah butir."
+    },
+    {
+      kat: "analogi",
+      namaKat: "Analogi & Padanan Kata",
+      tanya: "35. NAHKODA : KAPAL = ... : ...",
+      opsi: ["Masinis : Kereta Api", "Supir : Jalan", "Pilot : Bandara", "Polisi : Lalu Lintas"],
+      benar: 0,
+      bahas: "Nahkoda mengemudikan kapal; Masinis mengemudikan kereta api."
+    },
+
+    {
+      kat: "analogi",
+      namaKat: "Analogi & Padanan Kata",
+      tanya: "36. KERTAS : RIM = ... : ...",
+      opsi: ["Pakaian : Kodi", "Minyak : Kilogram", "Beras : Meter", "Air : Lembar"],
+      benar: 0,
+      bahas: "Satuan jumlah banyak kertas adalah rim (500 lembar); satuan jumlah banyak pakaian adalah kodi (20 potong)."
+    },
+    {
+      kat: "analogi",
+      namaKat: "Analogi & Padanan Kata",
+      tanya: "37. ARSITEK : BANGUNAN = ... : ...",
+      opsi: ["Pemahat : Patung", "Tukang : Palu", "Petani : Sawah", "Nelayan : Laut"],
+      benar: 0,
+      bahas: "Arsitek merancang dan menciptakan bangunan; pemahat menciptakan patung."
+    },
+    {
+      kat: "deret",
+      namaKat: "Deret Angka & Huruf",
+      tanya: "38. Lanjutkan deret berikut: 4, 7, 12, 19, 28, ...",
+      opsi: ["37", "39", "41", "43"],
+      benar: 1,
+      bahas: "Selisih tiap suku adalah bilangan ganjil berurutan: +3, +5, +7, +9, berikutnya +11. Jadi 28 + 11 = 39."
+    },
+    {
+      kat: "deret",
+      namaKat: "Deret Angka & Huruf",
+      tanya: "39. Lanjutkan deret loncat berikut: 2, 10, 4, 20, 8, 40, ...",
+      opsi: ["12", "16", "48", "80"],
+      benar: 1,
+      bahas: "Pola loncat satu: suku ganjil (2, 4, 8 → dikali 2 = 16) dan suku genap (10, 20, 40 → dikali 2)."
+    },
+    {
+      kat: "deret",
+      namaKat: "Deret Angka & Huruf",
+      tanya: "40. Lanjutkan deret Fibonacci: 2, 3, 5, 8, 13, 21, ...",
+      opsi: ["29", "32", "34", "36"],
+      benar: 2,
+      bahas: "Pola Fibonacci menjumlahkan dua angka sebelumnya: 13 + 21 = 34."
+    },
+
+    {
+      kat: "deret",
+      namaKat: "Deret Angka & Huruf",
+      tanya: "41. Lanjutkan deret huruf: A, C, F, J, O, ...",
+      opsi: ["T", "U", "V", "W"],
+      benar: 1,
+      bahas: "Jarak antar huruf bertambah satu: A(+2)C(+3)F(+4)J(+5)O(+6)U."
+    },
+    {
+      kat: "deret",
+      namaKat: "Deret Angka & Huruf",
+      tanya: "42. Angka yang tepat mengisi titik-titik: 100, 95, 85, 70, 50, ...",
+      opsi: ["25", "30", "35", "40"],
+      benar: 0,
+      bahas: "Pengurangan kelipatan 5: -5, -10, -15, -20, berikutnya -25. Maka 50 - 25 = 25."
+    },
+    {
+      kat: "deret",
+      namaKat: "Deret Angka & Huruf",
+      tanya: "43. Lanjutkan deret berikut: 5, 10, 8, 16, 14, 28, ...",
+      opsi: ["24", "26", "30", "56"],
+      benar: 1,
+      bahas: "Pola bergantian (×2) lalu (-2): 28 - 2 = 26."
+    },
+    {
+      kat: "deret",
+      namaKat: "Deret Angka & Huruf",
+      tanya: "44. Angka berikutnya pada deret: 1, 4, 9, 16, 25, 36, ...",
+      opsi: ["42", "45", "49", "64"],
+      benar: 2,
+      bahas: "Deret bilangan kuadrat: 1², 2², 3², 4², 5², 6², berikutnya 7² = 49."
+    },
+    {
+      kat: "deret",
+      namaKat: "Deret Angka & Huruf",
+      tanya: "45. Lanjutkan deret: 81, 27, 9, 3, 1, ...",
+      opsi: ["0", "1/2", "1/3", "1/9"],
+      benar: 2,
+      bahas: "Setiap suku dibagi 3 (÷3). Maka 1 ÷ 3 = 1/3."
+    },
+
+    {
+      kat: "deret",
+      namaKat: "Deret Angka & Huruf",
+      tanya: "46. Lanjutkan deret huruf: Z, X, V, T, R, ...",
+      opsi: ["O", "P", "Q", "S"],
+      benar: 1,
+      bahas: "Urutan huruf mundur melompati 1 huruf (-2): Z, X, V, T, R, berikutnya P."
+    },
+    {
+      kat: "deret",
+      namaKat: "Deret Angka & Huruf",
+      tanya: "47. Lanjutkan deret: 3, 4, 7, 11, 18, 29, ...",
+      opsi: ["43", "45", "47", "49"],
+      benar: 2,
+      bahas: "Pola penjumlahan dua angka sebelumnya: 18 + 29 = 47."
+    },
+    {
+      kat: "deret",
+      namaKat: "Deret Angka & Huruf",
+      tanya: "48. Isi angka yang hilang: 12, 15, 21, 30, ..., 57",
+      opsi: ["39", "40", "42", "45"],
+      benar: 2,
+      bahas: "Penambahan kelipatan 3: +3, +6, +9, berikutnya +12 (30 + 12 = 42), lalu +15 = 57."
+    },
+    {
+      kat: "deret",
+      namaKat: "Deret Angka & Huruf",
+      tanya: "49. Lanjutkan deret: 2, 6, 18, 54, ...",
+      opsi: ["108", "148", "162", "216"],
+      benar: 2,
+      bahas: "Setiap angka dikali 3 (×3). 54 × 3 = 162."
+    },
+    {
+      kat: "deret",
+      namaKat: "Deret Angka & Huruf",
+      tanya: "50. Lanjutkan deret dua larik: 50, 10, 45, 20, 40, 30, ...",
+      opsi: ["35", "40", "45", "50"],
+      benar: 0,
+      bahas: "Larik ganjil berkurang 5 (50, 45, 40 → 35), larik genap bertambah 10 (10, 20, 30)."
+    },
+
+    {
+      kat: "deret",
+      namaKat: "Deret Angka & Huruf",
+      tanya: "51. Lanjutkan deret huruf: B, D, G, K, P, ...",
+      opsi: ["U", "V", "W", "X"],
+      benar: 1,
+      bahas: "Selisih huruf bertambah: B(+2)D(+3)G(+4)K(+5)P(+6)V."
+    },
+    {
+      kat: "deret",
+      namaKat: "Deret Angka & Huruf",
+      tanya: "52. Lanjutkan deret: 7, 14, 11, 22, 19, 38, ...",
+      opsi: ["33", "35", "36", "41"],
+      benar: 1,
+      bahas: "Pola dikali 2 lalu dikurangi 3: 38 - 3 = 35."
+    },
+    {
+      kat: "deret",
+      namaKat: "Deret Angka & Huruf",
+      tanya: "53. Lanjutkan deret bilangan kubik: 1, 8, 27, 64, 125, ...",
+      opsi: ["196", "216", "225", "256"],
+      benar: 1,
+      bahas: "Deret pangkat tiga: 1³, 2³, 3³, 4³, 5³, berikutnya 6³ = 216."
+    },
+    {
+      kat: "aritmetika",
+      namaKat: "Aritmetika & Hitung Cepat",
+      tanya: "54. Berapakah 15% dari Rp240.000?",
+      opsi: ["Rp24.000", "Rp32.000", "Rp36.000", "Rp42.000"],
+      benar: 2,
+      bahas: "10% dari 240.000 adalah 24.000, dan 5% adalah 12.000. Dijumlahkan menjadi Rp36.000."
+    },
+    {
+      kat: "aritmetika",
+      namaKat: "Aritmetika & Hitung Cepat",
+      tanya: "55. Gaji Budi naik 25% menjadi Rp5.000.000. Berapa gaji Budi sebelum naik?",
+      opsi: ["Rp3.750.000", "Rp4.000.000", "Rp4.250.000", "Rp4.500.000"],
+      benar: 1,
+      bahas: "125% = 5.000.000 → Gaji awal (100%) = (100 / 125) × 5.000.000 = Rp4.000.000."
+    },
+
+    {
+      kat: "aritmetika",
+      namaKat: "Aritmetika & Hitung Cepat",
+      tanya: "56. Sebuah proyek dikerjakan 15 orang selesai dalam 24 hari. Jika ingin selesai dalam 18 hari, berapa total pekerja yang dibutuhkan?",
+      opsi: ["18 orang", "20 orang", "22 orang", "25 orang"],
+      benar: 1,
+      bahas: "Perbandingan berbalik nilai: 15 × 24 = 18 × P → 360 = 18P → P = 20 orang."
+    },
+    {
+      kat: "aritmetika",
+      namaKat: "Aritmetika & Hitung Cepat",
+      tanya: "57. Jarak kota A ke B adalah 180 km. Jika mobil melaju dengan kecepatan rata-rata 60 km/jam dan berangkat pukul 07.30, pukul berapa tiba di kota B?",
+      opsi: ["09.30", "10.00", "10.30", "11.00"],
+      benar: 2,
+      bahas: "Waktu tempuh = Jarak / Kecepatan = 180 / 60 = 3 jam. 07.30 + 3 jam = 10.30."
+    },
+    {
+      kat: "aritmetika",
+      namaKat: "Aritmetika & Hitung Cepat",
+      tanya: "58. Hasil dari (0,25 × 40) + (1/2 × 30) adalah...",
+      opsi: ["20", "25", "30", "35"],
+      benar: 1,
+      bahas: "(1/4 × 40) + (1/2 × 30) = 10 + 15 = 25."
+    },
+    {
+      kat: "aritmetika",
+      namaKat: "Aritmetika & Hitung Cepat",
+      tanya: "59. Harga baju Rp250.000 mendapat diskon 30%. Berapa rupiah yang harus dibayar?",
+      opsi: ["Rp165.000", "Rp175.000", "Rp180.000", "Rp220.000"],
+      benar: 1,
+      bahas: "Diskon 30% × 250.000 = Rp75.000. Harga bayar = 250.000 - 75.000 = Rp175.000."
+    },
+    {
+      kat: "aritmetika",
+      namaKat: "Aritmetika & Hitung Cepat",
+      tanya: "60. Jika 3 lusin buku tulis harganya Rp108.000, berapakah harga 5 buah buku tulis?",
+      opsi: ["Rp12.500", "Rp15.000", "Rp18.000", "Rp20.000"],
+      benar: 1,
+      bahas: "3 lusin = 36 buku. Harga 1 buku = 108.000 / 36 = Rp3.000. Harga 5 buku = 5 × 3.000 = Rp15.000."
+    },
+
+    {
+      kat: "aritmetika",
+      namaKat: "Aritmetika & Hitung Cepat",
+      tanya: "61. Sebuah mesin mencetak 120 lembar dokumen dalam 4 menit. Berapa lembar yang dicetak dalam 15 menit?",
+      opsi: ["360 lembar", "420 lembar", "450 lembar", "480 lembar"],
+      benar: 2,
+      bahas: "Kecepatan = 120 / 4 = 30 lembar/menit. Dalam 15 menit = 30 × 15 = 450 lembar."
+    },
+    {
+      kat: "aritmetika",
+      namaKat: "Aritmetika & Hitung Cepat",
+      tanya: "62. Rata-rata nilai 4 orang pelamar adalah 80. Jika nilai pelamar ke-5 digabungkan, rata-ratanya menjadi 82. Berapa nilai pelamar ke-5?",
+      opsi: ["86", "88", "90", "92"],
+      benar: 2,
+      bahas: "Total nilai 4 orang = 4 × 80 = 320. Total 5 orang = 5 × 82 = 410. Nilai ke-5 = 410 - 320 = 90."
+    },
+    {
+      kat: "aritmetika",
+      namaKat: "Aritmetika & Hitung Cepat",
+      tanya: "63. Perbandingan uang Andi dan Bima adalah 3 : 5. Jika jumlah uang mereka Rp400.000, berapa uang Bima?",
+      opsi: ["Rp150.000", "Rp200.000", "Rp250.000", "Rp300.000"],
+      benar: 2,
+      bahas: "Total perbandingan = 3 + 5 = 8. Uang Bima = (5 / 8) × 400.000 = Rp250.000."
+    },
+    {
+      kat: "aritmetika",
+      namaKat: "Aritmetika & Hitung Cepat",
+      tanya: "64. Berapakah hasil dari 35² - 25²?",
+      opsi: ["100", "500", "600", "700"],
+      benar: 2,
+      bahas: "Gunakan sifat (a + b)(a - b) = (35 + 25)(35 - 25) = 60 × 10 = 600."
+    },
+    {
+      kat: "aritmetika",
+      namaKat: "Aritmetika & Hitung Cepat",
+      tanya: "65. Seorang pedagang membeli barang seharga Rp400.000 dan menjualnya seharga Rp460.000. Berapa persentase keuntungannya?",
+      opsi: ["12%", "15%", "18%", "20%"],
+      benar: 1,
+      bahas: "Untung = Rp60.000. Persentase = (60.000 / 400.000) × 100% = 15%."
+    },
+
+    {
+      kat: "aritmetika",
+      namaKat: "Aritmetika & Hitung Cepat",
+      tanya: "66. Jika x = 1/16 dan y = 6,25%, maka hubungan x dan y adalah...",
+      opsi: ["x > y", "x < y", "x = y", "Tidak dapat ditentukan"],
+      benar: 2,
+      bahas: "1/16 = 0,0625 = 6,25%. Jadi x = y."
+    },
+    {
+      kat: "aritmetika",
+      namaKat: "Aritmetika & Hitung Cepat",
+      tanya: "67. Pembangunan gudang selesai dalam 40 hari oleh 9 pekerja. Setelah bekerja 10 hari, proyek terhenti 5 hari. Berapa tambahan pekerja agar selesai tepat waktu?",
+      opsi: ["1 orang", "2 orang", "3 orang", "4 orang"],
+      benar: 1,
+      bahas: "Sisa hari normal = 30 hari (9 pekerja). Sisa waktu tersedia = 30 - 5 = 25 hari. Pekerja perlu = (30 × 9)/25 = 10,8 → dibulatkan 11 pekerja (tambahan 2 orang)."
+    },
+    {
+      kat: "aritmetika",
+      namaKat: "Aritmetika & Hitung Cepat",
+      tanya: "68. Hasil dari 12,5% × 64 adalah...",
+      opsi: ["6", "8", "10", "12"],
+      benar: 1,
+      bahas: "12,5% sama dengan pecahan 1/8. Maka 1/8 × 64 = 8."
+    },
+    {
+      kat: "aritmetika",
+      namaKat: "Aritmetika & Hitung Cepat",
+      tanya: "69. Umur ayah 3 kali umur anak. Jika jumlah umur mereka 48 tahun, berapa umur anak sekarang?",
+      opsi: ["10 tahun", "12 tahun", "14 tahun", "16 tahun"],
+      benar: 1,
+      bahas: "3A + A = 48 → 4A = 48 → A = 12 tahun."
+    },
+    {
+      kat: "aritmetika",
+      namaKat: "Aritmetika & Hitung Cepat",
+      tanya: "70. Sebuah bak mandi terisi penuh dalam 20 menit oleh keran A, dan 30 menit oleh keran B. Jika kedua keran dibuka bersamaan, berapa menit bak terisi penuh?",
+      opsi: ["10 menit", "12 menit", "15 menit", "25 menit"],
+      benar: 1,
+      bahas: "1/t = 1/20 + 1/30 = (3 + 2)/60 = 5/60 = 1/12 → t = 12 menit."
+    },
+
+    {
+      kat: "logika",
+      namaKat: "Silogisme & Logika Analitis",
+      tanya: "71. Semua karyawan pabrik memakai helm pengaman. Sebagian karyawan pabrik memakai sarung tangan. Kesimpulan yang tepat adalah...",
+      opsi: [
+        "Semua karyawan memakai sarung tangan",
+        "Sebagian karyawan memakai helm pengaman dan sarung tangan",
+        "Karyawan yang memakai sarung tangan tidak memakai helm",
+        "Tidak ada karyawan yang memakai helm pengaman"
+      ],
+      benar: 1,
+      bahas: "Karena seluruh karyawan wajib memakai helm, maka sebagian karyawan yang memakai sarung tangan pasti juga memakai helm pengaman."
+    },
+    {
+      kat: "logika",
+      namaKat: "Silogisme & Logika Analitis",
+      tanya: "72. Jika hujan turun, maka jalanan basah. Hari ini jalanan tidak basah. Kesimpulannya adalah...",
+      opsi: ["Hujan turun rintik-rintik", "Hujan tidak turun", "Jalanan baru saja kering", "Tidak dapat disimpulkan"],
+      benar: 1,
+      bahas: "Aturan Modus Tollens: Jika P → Q, dan terjadi ~Q (tidak Q), maka kesimpulannya ~P (Hujan tidak turun)."
+    },
+    {
+      kat: "logika",
+      namaKat: "Silogisme & Logika Analitis",
+      tanya: "73. Ani lebih tinggi dari Budi. Cici lebih pendek dari Budi. Dedi lebih tinggi dari Ani. Siapakah yang paling pendek?",
+      opsi: ["Ani", "Budi", "Cici", "Dedi"],
+      benar: 2,
+      bahas: "Urutan dari tertinggi ke terpendek: Dedi > Ani > Budi > Cici. Maka Cici paling pendek."
+    },
+    {
+      kat: "logika",
+      namaKat: "Silogisme & Logika Analitis",
+      tanya: "74. Semua pelamar kerja harus lulus tes kesehatan. Rina adalah pelamar kerja yang tidak lulus tes kesehatan. Kesimpulannya...",
+      opsi: [
+        "Rina diterima kerja dengan syarat",
+        "Rina tidak memenuhi syarat pelamar kerja",
+        "Rina boleh mengikuti wawancara",
+        "Tidak semua pelamar dites kesehatan"
+      ],
+      benar: 1,
+      bahas: "Syarat mutlak menjadi pelamar kerja yang lolos adalah lulus tes kesehatan. Karena Rina tidak lulus, ia tidak memenuhi syarat."
+    },
+    {
+      kat: "logika",
+      namaKat: "Silogisme & Logika Analitis",
+      tanya: "75. Dalam antrean loket: Eko berada di depan Fajar, namun di belakang Gina. Hani berada paling depan. Siapa urutan kedua dari depan?",
+      opsi: ["Hani", "Gina", "Eko", "Fajar"],
+      benar: 1,
+      bahas: "Urutan antrean dari depan: 1. Hani, 2. Gina, 3. Eko, 4. Fajar. Urutan kedua adalah Gina."
+    },
+
+    {
+      kat: "logika",
+      namaKat: "Silogisme & Logika Analitis",
+      tanya: "76. Semua manajer di perusahaan X menguasai bahasa Inggris. Sebagian manajer di perusahaan X menguasai bahasa Mandarin. Kesimpulannya...",
+      opsi: [
+        "Semua manajer menguasai bahasa Mandarin",
+        "Sebagian manajer menguasai bahasa Inggris dan Mandarin",
+        "Yang menguasai bahasa Mandarin tidak menguasai bahasa Inggris",
+        "Tidak ada manajer yang menguasai dua bahasa"
+      ],
+      benar: 1,
+      bahas: "Karena seluruh manajer wajib menguasai bahasa Inggris, maka bagian yang menguasai Mandarin otomatis menguasai keduanya."
+    },
+    {
+      kat: "logika",
+      namaKat: "Silogisme & Logika Analitis",
+      tanya: "77. Jika karyawan rajin lembur, maka ia mendapat bonus. Dina tidak mendapat bonus. Kesimpulannya...",
+      opsi: ["Dina sering lembur", "Dina tidak rajin lembur", "Perusahaan sedang rugi", "Dina karyawan baru"],
+      benar: 1,
+      bahas: "Modus Tollens: P → Q, terjadi ~Q, maka kesimpulannya ~P (Dina tidak rajin lembur)."
+    },
+    {
+      kat: "logika",
+      namaKat: "Silogisme & Logika Analitis",
+      tanya: "78. Tidak ada pemalas yang sukses. Semua peserta pelatihan ini adalah orang yang sukses. Kesimpulannya...",
+      opsi: [
+        "Sebagian peserta pelatihan adalah pemalas",
+        "Tidak ada peserta pelatihan ini yang pemalas",
+        "Semua pemalas ikut pelatihan",
+        "Peserta pelatihan belum tentu sukses"
+      ],
+      benar: 1,
+      bahas: "Karena seluruh peserta pelatihan adalah orang sukses dan tidak ada orang sukses yang pemalas, maka tidak ada peserta pelatihan yang pemalas."
+    },
+    {
+      kat: "logika",
+      namaKat: "Silogisme & Logika Analitis",
+      tanya: "79. Nilai tes Rudi lebih tinggi dari Sinta, tetapi lebih rendah dari Tono. Nilai Ujang lebih tinggi dari Tono. Siapa yang nilainya kedua tertinggi?",
+      opsi: ["Rudi", "Sinta", "Tono", "Ujang"],
+      benar: 2,
+      bahas: "Urutan dari tertinggi: Ujang > Tono > Rudi > Sinta. Urutan kedua tertinggi adalah Tono."
+    },
+    {
+      kat: "logika",
+      namaKat: "Silogisme & Logika Analitis",
+      tanya: "80. Semua dokter memakai jas putih. Pak Budi memakai jas putih. Kesimpulan yang paling logis adalah...",
+      opsi: [
+        "Pak Budi pasti seorang dokter",
+        "Pak Budi belum tentu seorang dokter",
+        "Pak Budi bukan dokter",
+        "Semua yang berjas putih adalah dokter"
+      ],
+      benar: 1,
+      bahas: "Orang di luar profesi dokter (misalnya petugas laboratorium) juga bisa memakai jas putih, sehingga Pak Budi belum tentu dokter."
+    },
+
+    {
+      kat: "logika",
+      namaKat: "Silogisme & Logika Analitis",
+      tanya: "81. Jika mesin A rusak, produksi berhenti. Jika produksi berhenti, pengiriman terlambat. Hari ini pengiriman tepat waktu. Kesimpulannya...",
+      opsi: ["Mesin A rusak", "Mesin A tidak rusak", "Produksi berhenti sebentar", "Pengiriman dipercepat"],
+      benar: 1,
+      bahas: "Silogisme + Modus Tollens: Mesin A rusak → Pengiriman terlambat. Karena pengiriman tidak terlambat, maka Mesin A tidak rusak."
+    },
+    {
+      kat: "logika",
+      namaKat: "Silogisme & Logika Analitis",
+      tanya: "82. Lima pelamar (P, Q, R, S, T) diwawancara berurutan. Q diwawancara setelah P, tetapi sebelum R. T diwawancara paling akhir. Siapa yang pertama diwawancara jika S tepat sebelum P?",
+      opsi: ["P", "Q", "S", "T"],
+      benar: 2,
+      bahas: "Urutannya: S - P - Q - R - T. Yang pertama diwawancara adalah S."
+    },
+    {
+      kat: "logika",
+      namaKat: "Silogisme & Logika Analitis",
+      tanya: "83. Setiap pegawai negeri sipil mendapat gaji pokok. Pak Ahmad adalah pegawai negeri sipil. Kesimpulannya...",
+      opsi: [
+        "Pak Ahmad mendapat gaji pokok",
+        "Pak Ahmad tidak mendapat tunjangan",
+        "Semua penerima gaji pokok adalah PNS",
+        "Pak Ahmad bekerja di kementerian"
+      ],
+      benar: 0,
+      bahas: "Modus Ponens: Semua PNS mendapat gaji pokok, Pak Ahmad PNS, maka Pak Ahmad mendapat gaji pokok."
+    },
+    {
+      kat: "logika",
+      namaKat: "Silogisme & Logika Analitis",
+      tanya: "84. Kota A terletak di sebelah utara Kota B. Kota C di sebelah selatan Kota B. Kota D di sebelah utara Kota A. Kota manakah yang paling selatan?",
+      opsi: ["Kota A", "Kota B", "Kota C", "Kota D"],
+      benar: 2,
+      bahas: "Urutan utara ke selatan: D - A - B - C. Kota paling selatan adalah Kota C."
+    },
+    {
+      kat: "logika",
+      namaKat: "Silogisme & Logika Analitis",
+      tanya: "85. Sebagian bunga di taman berwarna merah. Semua bunga yang berwarna merah berbau harum. Kesimpulannya...",
+      opsi: [
+        "Semua bunga di taman berbau harum",
+        "Sebagian bunga di taman berbau harum",
+        "Bunga yang tidak harum berwarna merah",
+        "Tidak ada bunga merah di taman"
+      ],
+      benar: 1,
+      bahas: "Sebagian bunga yang berwarna merah tersebut pasti berbau harum."
+    },
+
+    {
+      kat: "ketelitian",
+      namaKat: "Tes Ketelitian & Klerikal",
+      tanya: "86. Bandingkan dua kode berikut: 'PT. MANDIRI SEJAHTERA ABADI 0896-0268' dan 'PT. MANDIRI SEJAHTERA ABADI 0896-0286'. Status keduanya adalah...",
+      opsi: ["SAMA PERSIS", "TIDAK SAMA", "Hanya beda spasi", "Tidak bisa dibandingkan"],
+      benar: 1,
+      bahas: "TIDAK SAMA. Perhatikan 4 digit terakhir: '0268' vs '0286' (angka 6 dan 8 tertukar)."
+    },
+    {
+      kat: "ketelitian",
+      namaKat: "Tes Ketelitian & Klerikal",
+      tanya: "87. Manakah di antara pasangan kode invoice berikut yang SAMA PERSIS?",
+      opsi: [
+        "INV-2026-X998B  |  INV-2026-X989B",
+        "KODE-7741-AMND  |  KODE-7741-AMND",
+        "REF-00912-JKT   |  REF-00921-JKT",
+        "ACC-5540-IDN    |  ACC-5540-IND"
+      ],
+      benar: 1,
+      bahas: "Hanya pasangan kedua (KODE-7741-AMND) yang memiliki susunan huruf dan angka identik."
+    },
+    {
+      kat: "ketelitian",
+      namaKat: "Tes Ketelitian & Klerikal",
+      tanya: "88. Hitung berapa kali angka '7' muncul dalam deretan berikut: 7492718377201759",
+      opsi: ["4 kali", "5 kali", "6 kali", "7 kali"],
+      benar: 1,
+      bahas: "Posisi angka 7: [7]492[7]183[7][7]201[7]59 → total muncul sebanyak 5 kali."
+    },
+    {
+      kat: "ketelitian",
+      namaKat: "Tes Ketelitian & Klerikal",
+      tanya: "89. Bandingkan dua alamat email berikut: 'hrd.recruitment@amandastudio.co.id' dan 'hrd.recruiment@amandastudio.co.id'.",
+      opsi: ["SAMA", "TIDAK SAMA", "Beda huruf kapital", "Sama maknanya"],
+      benar: 1,
+      bahas: "TIDAK SAMA. Pada email kedua kata 'recruiment' kehilangan huruf 't' setelah 'i'."
+    },
+    {
+      kat: "ketelitian",
+      namaKat: "Tes Ketelitian & Klerikal",
+      tanya: "90. Jika setiap huruf 'A' diganti '4' dan 'E' diganti '3', maka kata 'BEKERJA' menjadi...",
+      opsi: ["B3K3RJ4", "B3K4RJ3", "B4K3RJ4", "B3K3RJA"],
+      benar: 0,
+      bahas: "B - E(3) - K - E(3) - R - J - A(4) → B3K3RJ4."
+    },
+
+    {
+      kat: "ketelitian",
+      namaKat: "Tes Ketelitian & Klerikal",
+      tanya: "91. Bandingkan nomor rekening berikut: '1400-0982-7741-002' dan '1400-0982-7741-002'. Statusnya adalah...",
+      opsi: ["SAMA PERSIS", "TIDAK SAMA", "Beda tanda hubung", "Kurang 1 digit"],
+      benar: 0,
+      bahas: "Seluruh 15 digit angka dan posisi tanda hubungnya identik (SAMA PERSIS)."
+    },
+    {
+      kat: "ketelitian",
+      namaKat: "Tes Ketelitian & Klerikal",
+      tanya: "92. Bandingkan nama perusahaan: 'CV. KARYA GEMILANG SENTOSA' dan 'CV. KARYA GEMILANG SANTOSA'. Statusnya adalah...",
+      opsi: ["SAMA PERSIS", "TIDAK SAMA", "Hanya beda spasi", "Sama arti"],
+      benar: 1,
+      bahas: "TIDAK SAMA. Perhatikan kata terakhir: 'SENTOSA' vs 'SANTOSA'."
+    },
+    {
+      kat: "ketelitian",
+      namaKat: "Tes Ketelitian & Klerikal",
+      tanya: "93. Manakah kode barang berikut yang TIDAK SAMA dengan yang lain?",
+      opsi: ["BRG-8821-JKT", "BRG-8821-JKT", "BRG-8281-JKT", "BRG-8821-JKT"],
+      benar: 2,
+      bahas: "Opsi C tertulis 'BRG-8281-JKT' (angka 8 dan 2 tertukar)."
+    },
+    {
+      kat: "ketelitian",
+      namaKat: "Tes Ketelitian & Klerikal",
+      tanya: "94. Hitung jumlah huruf 'S' (besar maupun kecil) pada kalimat: 'Sukses Seleksi Psikotes Kerja Bersama AmandaStudio'",
+      opsi: ["6 huruf", "7 huruf", "8 huruf", "9 huruf"],
+      benar: 3,
+      bahas: "Sukses(3) + Seleksi(2) + Psikotes(2) + Bersama(1) + Studio(1) = total 9 huruf S."
+    },
+    {
+      kat: "ketelitian",
+      namaKat: "Tes Ketelitian & Klerikal",
+      tanya: "95. Bandingkan kode pos & wilayah: '17510 - TAMBUN UTARA, BEKASI' vs '17510 - TAMBUN UTARA, BEKASI'.",
+      opsi: ["SAMA PERSIS", "TIDAK SAMA", "Beda kode pos", "Beda koma"],
+      benar: 0,
+      bahas: "Seluruh karakter huruf, angka, spasi, dan tanda baca sama persis."
+    },
+
+    {
+      kat: "ketelitian",
+      namaKat: "Tes Ketelitian & Klerikal",
+      tanya: "96. Bandingkan nomor NIK berikut: '3216062212980004' dan '3216062212890004'. Statusnya...",
+      opsi: ["SAMA PERSIS", "TIDAK SAMA", "Beda jumlah digit", "Valid"],
+      benar: 1,
+      bahas: "TIDAK SAMA. Tahun lahir di tengah berbeda: '98' vs '89'."
+    },
+    {
+      kat: "ketelitian",
+      namaKat: "Tes Ketelitian & Klerikal",
+      tanya: "97. Jika angka '0' dihapus dari deret '90408020105', maka angka yang tersisa adalah...",
+      opsi: ["948215", "948125", "942815", "984215"],
+      benar: 0,
+      bahas: "Menghapus semua angka 0 menyisakan urutan: 9 - 4 - 8 - 2 - 1 - 5 (948215)."
+    },
+    {
+      kat: "ketelitian",
+      namaKat: "Tes Ketelitian & Klerikal",
+      tanya: "98. Manakah pasangan tanggal & nomor surat berikut yang SAMA PERSIS?",
+      opsi: [
+        "04/HRD-SPK/XII/2026  |  04/HRD-SKP/XII/2026",
+        "19/ADM-INV/XI/2026   |  19/ADM-INV/IX/2026",
+        "22/FIN-BKK/XII/2026  |  22/FIN-BKK/XII/2026",
+        "08/OPS-LOG/X/2026    |  80/OPS-LOG/X/2026"
+      ],
+      benar: 2,
+      bahas: "Hanya pasangan ke-3 ('22/FIN-BKK/XII/2026') yang identik."
+    },
+    {
+      kat: "ketelitian",
+      namaKat: "Tes Ketelitian & Klerikal",
+      tanya: "99. Bandingkan nominal transaksi: 'Rp14.750.500,00' dan 'Rp14.750.050,00'. Statusnya...",
+      opsi: ["SAMA PERSIS", "TIDAK SAMA", "Beda mata uang", "Beda tanda titik"],
+      benar: 1,
+      bahas: "TIDAK SAMA. Tiga digit terakhir berbeda: '500' vs '050'."
+    },
+    {
+      kat: "ketelitian",
+      namaKat: "Tes Ketelitian & Klerikal",
+      tanya: "100. Berapa banyak huruf vokal (A, I, U, E, O) pada kata 'ADMINISTRASI'?",
+      opsi: ["4 huruf", "5 huruf", "6 huruf", "7 huruf"],
+      benar: 1,
+      bahas: "Huruf vokal pada A-D-M-I-N-I-S-T-R-A-S-I adalah: A, I, I, A, I → total 5 huruf."
+    }
+  ];
+
+  let currentTab = 'latihan';
+  let activeQuizList = [];
+  let quizIndex = 0;
+  let quizScore = 0;
+  let quizModeName = "";
+  let timerInterval = null;
+  let secondsLeft = 0;
+
+  let stats = JSON.parse(localStorage.getItem('psikotes_kerja_100_stats')) || {
+    tesSelesai: 0,
+    skorTertinggi: 0,
+    riwayat: []
+  };
+
+  function saveStats() {
+    localStorage.setItem('psikotes_kerja_100_stats', JSON.stringify(stats));
+  }
+
+  function switchTab(tab, el) {
+    clearInterval(timerInterval);
+    currentTab = tab;
+    document.querySelectorAll('.nav-item').forEach(btn => btn.classList.remove('active'));
+    if (el) el.classList.add('active');
+    render();
+  }
+
+  function render() {
+    const container = document.getElementById('app-content');
+    if (currentTab === 'latihan') renderMenuSoal(container);
+    else if (currentTab === 'panduan') renderPanduan(container);
+    else if (currentTab === 'progres') renderProgres(container);
+    else if (currentTab === 'developer') renderDeveloper(container);
+  }
+
+  function renderMenuSoal(container) {
+    const kategoriList = [
+      { id: "all", judul: "🔥 Simulasi Akbar Semua Kategori (100 Soal)", desc: "Ujian lengkap gabungan Verbal, Analogi, Deret, Aritmetika, Logika & Ketelitian.", waktu: 3600, warna: "var(--secondary)" },
+      { id: "verbal", judul: "1. Tes Verbal (20 Soal)", desc: "Sinonim dan Antonim kosakata baku KBBI untuk tes BUMN, CPNS & Swasta.", waktu: 600, warna: "var(--primary)" },
+      { id: "analogi", judul: "2. Tes Analogi & Padanan Kata (17 Soal)", desc: "Hubungan fungsi, profesi, alat ukur, satuan, dan sebab-akibat.", waktu: 540, warna: "var(--primary)" },
+      { id: "deret", judul: "3. Tes Deret Angka & Huruf (16 Soal)", desc: "Pola loncat, Fibonacci, kuadrat, kubik, dan deret alfabet cepat.", waktu: 600, warna: "var(--primary)" },
+      { id: "aritmetika", judul: "4. Tes Aritmetika & Hitung Cepat (17 Soal)", desc: "Persentase gaji, diskon, kecepatan, perbandingan pekerja & umur.", waktu: 720, warna: "var(--primary)" },
+      { id: "logika", judul: "5. Tes Silogisme & Logika Analitis (15 Soal)", desc: "Penarikan kesimpulan premis dan urutan posisi/antrean.", waktu: 600, warna: "var(--primary)" },
+      { id: "ketelitian", judul: "6. Tes Ketelitian Data / Klerikal (15 Soal)", desc: "Pencocokan kode invoice, nomor rekening, NIK, dan teks administrasi.", waktu: 480, warna: "var(--primary)" }
+    ];
+
+    let html = `<div class="section-title">🧠 Pilih Kategori Psikotes (Total 100 Soal)</div>`;
+    kategoriList.forEach(item => {
+      html += `
+        <div class="card" style="border-left: 4px solid ${item.warna};">
+          <div class="card-title">${item.judul}</div>
+          <div class="card-desc" style="margin-bottom:10px;">${item.desc}</div>
+          <button class="btn" style="background:${item.warna}; color:white;" onclick="startQuiz('${item.id}', '${item.judul}', ${item.waktu})">
+            Mulai Tes (${Math.floor(item.waktu / 60)} Menit)
+          </button>
+        </div>
+      `;
+    });
+    container.innerHTML = html;
+  }
+
+  function startQuiz(katId, title, durasi) {
+    activeQuizList = katId === 'all' ? [...bankSoal] : bankSoal.filter(s => s.kat === katId);
+    quizModeName = title;
+    quizIndex = 0;
+    quizScore = 0;
+    secondsLeft = durasi;
+
+    clearInterval(timerInterval);
+    timerInterval = setInterval(() => {
+      secondsLeft--;
+      const timerEl = document.getElementById('timer-display');
+      if (timerEl) {
+        const m = Math.floor(secondsLeft / 60);
+        const s = secondsLeft % 60;
+        timerEl.innerText = `⏱️ ${m}:${s < 10 ? '0' : ''}${s}`;
+      }
+      if (secondsLeft <= 0) {
+        clearInterval(timerInterval);
+        finishQuiz();
+      }
+    }, 1000);
+
+    showQuestion();
+  }
+
+  function showQuestion() {
+    const container = document.getElementById('app-content');
+    const q = activeQuizList[quizIndex];
+    const m = Math.floor(secondsLeft / 60);
+    const s = secondsLeft % 60;
+
+    let opsiHtml = q.opsi.map((opt, i) => `
+      <button class="option-btn" id="opt-${i}" onclick="selectAnswer(${i})">
+        <strong>${String.fromCharCode(65 + i)}.</strong> ${opt}
+      </button>
+    `).join('');
+
+    container.innerHTML = `
+      <div class="quiz-timer">
+        <span>Soal ${quizIndex + 1} dari ${activeQuizList.length}</span>
+        <span id="timer-display">⏱️ ${m}:${s < 10 ? '0' : ''}${s}</span>
+      </div>
+      <div class="card">
+        <span class="tag">${q.namaKat}</span>
+        <div style="font-size:14px; font-weight:600; line-height:1.55; margin:10px 0 14px;">${q.tanya}</div>
+        ${opsiHtml}
+        <div class="explanation-box" id="exp-box">
+          <strong>Pembahasan:</strong><br/>${q.bahas}
+        </div>
+        <button class="btn btn-primary" id="next-btn" style="display:none; margin-top:12px;" onclick="nextQuestion()">
+          ${quizIndex + 1 < activeQuizList.length ? 'Soal Berikutnya →' : 'Lihat Hasil Akhir'}
+        </button>
+      </div>
+    `;
+  }
+
+  function selectAnswer(pilihan) {
+    const q = activeQuizList[quizIndex];
+    const buttons = document.querySelectorAll('.option-btn');
+    buttons.forEach((btn, idx) => {
+      btn.disabled = true;
+      if (idx === q.benar) btn.classList.add('correct');
+      else if (idx === pilihan) btn.classList.add('wrong');
+    });
+
+    if (pilihan === q.benar) {
+      quizScore += 1;
+    }
+
+    document.getElementById('exp-box').style.display = 'block';
+    document.getElementById('next-btn').style.display = 'block';
+  }
+
+  function nextQuestion() {
+    quizIndex++;
+    if (quizIndex < activeQuizList.length) {
+      showQuestion();
+    } else {
+      clearInterval(timerInterval);
+      finishQuiz();
+    }
+  }
+
+  function finishQuiz() {
+    const nilaiAkhir = Math.round((quizScore / activeQuizList.length) * 100);
+    stats.tesSelesai += 1;
+    if (nilaiAkhir > stats.skorTertinggi) {
+      stats.skorTertinggi = nilaiAkhir;
+    }
+    stats.riwayat.unshift({
+      nama: quizModeName,
+      skor: nilaiAkhir,
+      benar: `${quizScore}/${activeQuizList.length}`
+    });
+    if (stats.riwayat.length > 15) stats.riwayat.pop();
+    saveStats();
+
+    const statusLulus = nilaiAkhir >= 75 ? "SANGAT SIAP KERJA! 🎉" : "PERLU LATIHAN LAGI 💪";
+    const container = document.getElementById('app-content');
+    container.innerHTML = `
+      <div class="card" style="text-align:center; padding:24px 16px;">
+        <div style="font-size:42px; margin-bottom:8px;">🏆</div>
+        <div class="tag">${statusLulus}</div>
+        <h2 style="font-size:17px; margin:10px 0 4px;">${quizModeName}</h2>
+        <p class="card-desc">Jawaban Benar: <strong>${quizScore} dari ${activeQuizList.length} soal</strong></p>
+        <div style="font-size:38px; font-weight:800; color:var(--primary); margin:14px 0;">
+          Nilai: ${nilaiAkhir}
+        </div>
+        <button class="btn btn-primary" onclick="render()">Kembali ke Daftar Psikotes</button>
+      </div>
+    `;
+  }
+
+  function renderPanduan(container) {
+    let html = `<div class="section-title">📘 Panduan & Trik Lolos Psikotes</div>`;
+    panduanList.forEach(p => {
+      html += `
+        <div class="card">
+          <div class="card-title" style="color:var(--primary);">${p.judul}</div>
+          <div class="card-desc" style="color:var(--text-main); line-height:1.55;">${p.isi}</div>
+        </div>
+      `;
+    });
+    container.innerHTML = html;
+  }
+
+  function renderProgres(container) {
+    let riwayatHtml = stats.riwayat.length === 0
+      ? `<div class="card-desc">Belum ada riwayat pengerjaan psikotes.</div>`
+      : stats.riwayat.map(r => `
+          <div style="display:flex; justify-content:space-between; padding:8px 0; border-bottom:1px solid var(--border); font-size:12.5px;">
+            <span>${r.nama} (${r.benar})</span>
+            <strong style="color:var(--primary);">Nilai: ${r.skor}</strong>
+          </div>
+        `).join('');
+
+    container.innerHTML = `
+      <div class="section-title">📊 Statistik Kesiapan Kerja</div>
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; font-size:13.5px; margin-bottom:8px;">
+          <span>Total Simulasi Dikerjakan:</span>
+          <strong>${stats.tesSelesai} Kali</strong>
+        </div>
+        <div style="display:flex; justify-content:space-between; font-size:13.5px; margin-bottom:10px;">
+          <span>Skor Tertinggi:</span>
+          <strong style="color:var(--success);">${stats.skorTertinggi} / 100</strong>
+        </div>
+        <div class="progress-wrap">
+          <div class="progress-fill" style="width:${stats.skorTertinggi}%"></div>
+        </div>
+        <button class="btn btn-outline" onclick="resetStats()">Reset Data Skor</button>
+      </div>
+
+      <div class="section-title">🕒 Riwayat Tes Terakhir</div>
+      <div class="card">${riwayatHtml}</div>
+    `;
+  }
+
+  function resetStats() {
+    if (confirm("Hapus semua riwayat skor psikotes?")) {
+      stats = { tesSelesai: 0, skorTertinggi: 0, riwayat: [] };
+      saveStats();
+      render();
+    }
+  }
+
+  function renderDeveloper(container) {
+    container.innerHTML = `
+      <div class="section-title">👨‍💻 Tentang Pengembang</div>
+      <div class="card" style="text-align:center; padding:20px 16px;">
+        <div style="width:64px; height:64px; background:var(--primary); color:white; border-radius:16px; display:flex; align-items:center; justify-content:center; font-size:26px; font-weight:800; margin:0 auto 12px;">
+          AS
+        </div>
+        <h2 style="font-size:19px; color:var(--primary);">AmandaStudio</h2>
+        <div class="tag" style="margin:6px 0 12px;">Software & Mobile App Developer</div>
+        <p class="card-desc" style="color:var(--text-main); line-height:1.6; margin-bottom:14px;">
+          AmandaStudio melayani jasa pembuatan aplikasi Android (APK), aplikasi kasir toko/UMKM, sistem absensi karyawan, aplikasi pembelajaran sekolah, serta website profil usaha.
+        </p>
+        <div style="background:#f1f5f9; padding:12px; border-radius:10px; font-size:13.5px; font-weight:700; color:var(--text-main); margin-bottom:12px;">
+          📱 WhatsApp: 089602682476
+        </div>
+        <a href="https://wa.me." target="_blank" class="btn btn-wa">
+          💬 Chat WhatsApp AmandaStudio
+        </a>
+      </div>
+
+      <div class="footer-credit">
+        © 2026 Psikotes Kerja Pro • Dikembangkan oleh AmandaStudio (WA: 089602682476)
+      </div>
+    `;
+  }
+
+  render();
+
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('./sw.js');
+  }
+</script>
+</body>
+</html>
