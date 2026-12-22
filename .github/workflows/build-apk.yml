@@ -1,0 +1,99 @@
+name: Build Signed Release APK - Psikotes Kerja Pro
+
+on:
+  push:
+    branches: [ "main" ]
+  workflow_dispatch:
+
+jobs:
+  build-release-apk:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Kode Repositori
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Setup Java JDK 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '21'
+
+      - name: Siapkan Proyek Capacitor & Android
+        run: |
+          mkdir -p web_assets
+          cp -r www/* web_assets/ 2>/dev/null || true
+          cp index.html manifest.json sw.js icon.png web_assets/ 2>/dev/null || true
+          rm -rf www
+          cat << 'EOF' > package.json
+          {
+            "name": "psikotes-kerja-pro",
+            "version": "1.0.0",
+            "description": "Psikotes Kerja Pro by AmandaStudio",
+            "main": "index.js"
+          }
+          EOF
+          npm install @capacitor/core@6 @capacitor/cli@6 @capacitor/android@6
+          npx cap init "Psikotes Kerja Pro" "com.amandastudio.psikoteskerja" --web-dir=web_assets
+          npx cap add android
+          npx cap sync android
+
+      - name: Pasang Custom Ikon AmandaStudio ke Android
+        run: |
+          if [ -f "icon.png" ]; then
+            sudo apt-get update && sudo apt-get install -y imagemagick
+            rm -rf android/app/src/main/res/mipmap-anydpi-v26
+            for dir in android/app/src/main/res/mipmap-*; do
+              if [ -d "$dir" ]; then
+                convert icon.png -resize 192x192 "$dir/ic_launcher.png"
+                convert icon.png -resize 192x192 "$dir/ic_launcher_round.png"
+                convert icon.png -resize 192x192 "$dir/ic_launcher_foreground.png"
+              fi
+            done
+          fi
+
+      - name: Buat Keystore Resmi AmandaStudio
+        run: |
+          keytool -genkeypair -v \
+            -keystore amandastudio_psikotes.jks \
+            -alias amandastudio_key \
+            -keyalg RSA \
+            -keysize 2048 \
+            -validity 10000 \
+            -storepass AmandaStudio2026 \
+            -keypass AmandaStudio2026 \
+            -dname "CN=AmandaStudio, OU=CareerPrep, O=AmandaStudio, L=Bekasi, ST=Jawa Barat, C=ID"
+
+      - name: Build Unsigned Release APK
+        run: |
+          cd android
+          chmod +x gradlew
+          ./gradlew assembleRelease
+
+      - name: Zipalign & Tanda Tangani (Sign) APK
+        run: |
+          BUILD_TOOLS=$(find $ANDROID_HOME/build-tools -maxdepth 1 | sort -V | tail -n 1)
+          $BUILD_TOOLS/zipalign -v -p 4 \
+            android/app/build/outputs/apk/release/app-release-unsigned.apk \
+            android/app/build/outputs/apk/release/app-release-aligned.apk
+
+          $BUILD_TOOLS/apksigner sign \
+            --ks amandastudio_psikotes.jks \
+            --ks-key-alias amandastudio_key \
+            --ks-pass pass:AmandaStudio2026 \
+            --key-pass pass:AmandaStudio2026 \
+            --out Psikotes-Kerja-Pro-Release.apk \
+            android/app/build/outputs/apk/release/app-release-aligned.apk
+
+      - name: Upload Signed Release APK & Keystore
+        uses: actions/upload-artifact@v4
+        with:
+          name: Psikotes-Kerja-Pro-AmandaStudio
+          path: |
+            Psikotes-Kerja-Pro-Release.apk
+            amandastudio_psikotes.jks
