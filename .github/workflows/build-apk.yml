@@ -38,7 +38,7 @@ jobs:
             WEB_DIR="www"
           fi
           if [ ! -f "capacitor.config.json" ] && [ ! -f "capacitor.config.ts" ]; then
-            npx cap init "Matematika SMA 12" "com.amandastudio.mtk12" --web-dir="$WEB_DIR"
+            npx cap init "Psikotes Kerja Pro" "com.amandastudio.psikoteskerjapro" --web-dir="$WEB_DIR"
           fi
           npx cap add android
           npx cap sync android
